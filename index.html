@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCLS Manager</title>
+<meta name="description" content="Desktop app to run Minecraft: Java Edition servers and share their modpacks with friends.">
+<link rel="icon" href="logo.svg">
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f151a);--sky:light-dark(#dcf4ef,#163f41);--ink:light-dark(#14212a,#f4f9fa);--soft:light-dark(#4a5b68,#acbdc7);--line:light-dark(#dce3e6,#35424c);--accent:light-dark(#047857,#5cddaf);--on:light-dark(#fff,#07261f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:20px;letter-spacing:-.02em}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,96px)}
+.sky{background:var(--sky)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:16px}
+nav a{color:inherit;text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.04em;margin-right:auto}
+.brand img{width:36px;height:36px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(16px,3vw,40px) clamp(48px,6vw,80px)}
+.hero p{font-size:19px;margin:20px 0 28px;max-width:36em}
+.btn{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px}
+img{display:block;max-width:100%;height:auto}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.split.flip{grid-template-columns:minmax(0,8fr) minmax(0,4fr);margin-top:clamp(48px,6vw,88px)}
+.split.flip .text{order:2}
+.text p{color:var(--soft);margin-top:16px}
+figure{margin:0}
+figure img{width:100%;aspect-ratio:1800/760;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:14px}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);list-style:none;margin:36px 0 0;padding:0}
+.steps p{margin-top:10px}
+.note{margin-top:36px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+dl{margin:32px 0 0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px clamp(24px,4vw,56px);padding-block:20px;border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+dd{margin:0;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:15px;color:var(--soft)}
+footer p+p{margin-top:8px}
+@media(max-width:760px){.hero,.split,.split.flip,.steps,dl div{grid-template-columns:minmax(0,1fr)}.split.flip .text{order:0}.brand{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="sky">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><img src="logo.svg" alt="">MCLS Manager</a>
+    <a href="#features">Features</a>
+    <a href="#sign-in">Microsoft sign-in</a>
+    <a href="#privacy">Privacy</a>
+  </nav>
+  <div class="wrap hero" id="top">
+    <div>
+      <h1>Run your server. Share its mods with your friends.</h1>
+      <p>MCLS Manager is a Windows desktop app for people who host Minecraft: Java Edition servers for their friends, on their own PC or on a remote machine.</p>
+      <a class="btn" href="#features">See what it does</a>
+    </div>
+    <img src="island.webp" width="1400" height="757" alt="Illustration of a block-built cabin on a floating island">
+  </div>
+</header>
+
+<main>
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="split">
+        <div class="text">
+          <h2>Every server in one place</h2>
+          <p>Create or import Vanilla, Fabric, Forge and NeoForge servers. Start and stop them, follow the live console, edit their settings and manage mods from Modrinth.</p>
+          <p>Servers keep running when the app is closed. Remote machines are managed through a small companion agent.</p>
+        </div>
+        <figure>
+          <img src="servers.webp" width="1800" height="1125" alt="MCLS Manager listing three servers with their loader, version and status">
+          <figcaption>The server list, with sample servers. The interface is in Spanish.</figcaption>
+        </figure>
+      </div>
+      <div class="split flip">
+        <div class="text">
+          <h2>Friends join with a code</h2>
+          <p>The server owner publishes the server's modpack and shares an invitation code. Players enter it once.</p>
+          <p>Each time they press play, the app downloads only the mods that changed and verifies every file.</p>
+        </div>
+        <figure>
+          <img src="play.webp" width="1800" height="1125" loading="lazy" alt="MCLS Manager screen where a player adds a server using a code">
+          <figcaption>The screen where players add a server they were invited to.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sky" id="sign-in">
+    <div class="wrap">
+      <h2>How Microsoft sign-in will be used</h2>
+      <ol class="steps">
+        <li><h3>Sign in with Microsoft</h3><p>Players sign in on Microsoft's own page. MCLS Manager never sees or stores their password.</p></li>
+        <li><h3>Check game ownership</h3><p>The app asks the Minecraft services whether the account owns Java Edition, and reads its player name and ID.</p></li>
+        <li><h3>Start the game</h3><p>The game opens with the server's modpack, signed in as that player. Accounts without a license can't play.</p></li>
+      </ol>
+      <p class="note">This feature is planned and depends on Mojang's approval. Today, MCLS Manager opens the official Minecraft Launcher, which handles sign-in.</p>
+    </div>
+  </section>
+
+  <section class="band" id="privacy">
+    <div class="wrap">
+      <h2>Privacy</h2>
+      <dl>
+        <div><dt>No tracking</dt><dd>MCLS Manager has no analytics or advertising, and its developer runs no server that collects your data.</dd></div>
+        <div><dt>What stays on your computer</dt><dd>Your server list, settings, invitation codes and connection credentials are stored in your user profile and server folders.</dd></div>
+        <div><dt>Microsoft account data</dt><dd>None is collected today. When sign-in is available, session tokens will be stored encrypted on the player's computer, used only with Microsoft and Minecraft services, and deleted on sign-out.</dd></div>
+        <div><dt>Services the app contacts</dt><dd>Mojang, Modrinth, Fabric, Forge and NeoForge for versions, mods and player profiles; MCHeads for player avatars; and the servers you add. They receive your IP address, as with any connection.</dd></div>
+        <div><dt>Contact</dt><dd>Questions or requests: <a href="https://github.com/pNico1/mcls-manager-web/issues">open an issue on GitHub</a>.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+    <p>Minecraft is a trademark of Microsoft Corporation.</p>
+  </div>
+</footer>
+</body>
+</html>
